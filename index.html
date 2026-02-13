@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Cell Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <div class="app-shell">
+    <header class="hero card">
+      <p class="tag">Science Visual Lab: Class 7-9</p>
+      <h1>Interactive Cell Explorer</h1>
+      <p>Watch ions drift, collide, and transfer energy while a bulb glows in real time.</p>
+    </header>
+
+    <section class="controls card">
+      <div class="control-grid">
+        <label class="field">
+          <span>Simulation Mode</span>
+          <select id="modeSelect">
+            <option value="discharge">Discharging (Cell powers bulb)</option>
+            <option value="charge">Charging (External source stores energy)</option>
+          </select>
+        </label>
+
+        <label class="field switch-field">
+          <span>External Circuit</span>
+          <input type="checkbox" id="connectSwitch">
+          <strong id="connectLabel">Open</strong>
+        </label>
+
+        <label class="field">
+          <span>Cell Voltage: <strong id="voltageValue">1.50 V</strong></span>
+          <input type="range" id="voltageRange" min="0.6" max="2.2" step="0.05" value="1.5">
+        </label>
+
+        <label class="field">
+          <span>Electrolyte Concentration: <strong id="concValue">70%</strong></span>
+          <input type="range" id="concRange" min="25" max="100" step="1" value="70">
+        </label>
+
+        <label class="field">
+          <span>Temperature: <strong id="tempValue">55%</strong></span>
+          <input type="range" id="tempRange" min="20" max="100" step="1" value="55">
+        </label>
+
+        <div class="button-row">
+          <button id="resetBtn">Reset</button>
+          <button id="hintBtn" class="secondary">Hide Hints</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="content-grid">
+      <section class="sim-panel card">
+        <canvas id="simCanvas" aria-label="Animated cell simulation"></canvas>
+        <div class="legend">
+          <span><i class="swatch ion-plus"></i> Positive ions (+)</span>
+          <span><i class="swatch ion-minus"></i> Negative ions (-)</span>
+          <span><i class="swatch electron"></i> Electrons in wire</span>
+          <span><i class="swatch electrode-plus"></i> Positive terminal</span>
+          <span><i class="swatch electrode-minus"></i> Negative terminal</span>
+        </div>
+      </section>
+
+      <aside class="info-panel card">
+        <div class="readout-grid">
+          <div class="readout">
+            <p>Current</p>
+            <strong id="currentReadout">0.00 A</strong>
+          </div>
+          <div class="readout">
+            <p>Bulb Brightness</p>
+            <strong id="brightnessReadout">0%</strong>
+          </div>
+          <div class="readout">
+            <p>Ion Collisions</p>
+            <strong id="collisionReadout">0 /s</strong>
+          </div>
+          <div class="readout">
+            <p>State</p>
+            <strong id="stateReadout">Circuit Open</strong>
+          </div>
+        </div>
+
+        <div class="meter-block">
+          <p class="meter-title">Electrode Layer Build-up</p>
+          <div class="layer-meter">
+            <span>Left electrode</span>
+            <div class="track"><div id="leftLayerBar" class="fill left-fill"></div></div>
+          </div>
+          <div class="layer-meter">
+            <span>Right electrode</span>
+            <div class="track"><div id="rightLayerBar" class="fill right-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="histogram">
+          <p class="meter-title">Energy Histogram</p>
+          <div class="hist-wrap">
+            <div class="hist-col">
+              <div id="storedCol" class="hist-fill stored"></div>
+              <p>Stored</p>
+            </div>
+            <div class="hist-col">
+              <div id="usedCol" class="hist-fill used"></div>
+              <p>Dissipated</p>
+            </div>
+            <div class="hist-col">
+              <div id="inputCol" class="hist-fill input"></div>
+              <p>Charging In</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="graph-block">
+          <p class="meter-title">Live Trends (Current / Brightness / Charge)</p>
+          <canvas id="graphCanvas" aria-label="Current and brightness graph"></canvas>
+        </div>
+
+        <div id="hintBox" class="hint-box"></div>
+
+        <div class="analogy-box">
+          <p class="meter-title">Quick Analogies</p>
+          <ul>
+            <li>Ions are like students in a corridor. More space and more push means faster flow.</li>
+            <li>The bulb is like a water wheel. More current means more glow.</li>
+            <li>Charging is like pumping water back to a tank. Energy gets stored again.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
